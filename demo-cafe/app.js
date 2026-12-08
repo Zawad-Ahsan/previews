@@ -16,21 +16,6 @@
   // The looping clip stays still for people who ask for less motion
   if (reduced) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
 
-  // Pinned hero: the card shrinks toward the bottom-left as the room scrolls away
-  const hero = document.querySelector("[data-hero]");
-  const card = document.querySelector("[data-card]");
-  if (hero && card && !reduced) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const range = hero.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, scrollY / (range || 1)));
-      card.style.transform = `scale(${1 - 0.22 * p}) translateY(${-4 * p}%)`;
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  }
-
   // Open now, worked out in the café's own time zone. Closing times before the opening time run past midnight.
   const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
